@@ -1,0 +1,9 @@
+{
+  "domain": "hatelegramgraph",
+  "name": "HA Telegram Graph",
+  "documentation": "https://github.com/user/hatelegramgraph",
+  "dependencies": ["telegram_bot", "recorder"],
+  "codeowners": [],
+  "requirements": ["matplotlib==3.8.2"],
+  "version": "1.0.0"
+}

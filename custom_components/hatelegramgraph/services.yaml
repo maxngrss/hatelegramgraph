@@ -1,0 +1,32 @@
+send_graph:
+  name: Send Graph
+  description: Generates a graph for an entity and sends it via Telegram.
+  fields:
+    entity_id:
+      name: Entity
+      description: The entity to graph.
+      required: true
+      selector:
+        entity:
+    hours:
+      name: Hours
+      description: Number of hours of history to show.
+      required: false
+      default: 24
+      selector:
+        number:
+          min: 1
+          max: 168
+          unit_of_measurement: hours
+    title:
+      name: Title
+      description: Title of the graph.
+      required: false
+      selector:
+        text:
+    target:
+      name: Target
+      description: Telegram target (chat_id). If omitted, sends to default.
+      required: false
+      selector:
+        text:
