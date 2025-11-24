@@ -31,3 +31,9 @@ send_graph:
       required: false
       selector:
         text:
+    config_entry_id:
+      name: Config Entry ID
+      description: The config entry ID of the Telegram bot to use. Required if you have multiple bots.
+      required: false
+      selector:
+        text:

@@ -42,6 +42,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         hours = call.data.get("hours", 24)
         title = call.data.get("title", "Graph")
         target = call.data.get("target")
+        config_entry_id = call.data.get("config_entry_id")
 
         _LOGGER.debug("Service called for entities: %s, hours: %s, target: %s", entity_ids, hours, target)
 
@@ -233,6 +234,8 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             }
             if target:
                 telegram_data["target"] = target
+            if config_entry_id:
+                telegram_data["config_entry_id"] = config_entry_id
             
             _LOGGER.debug("Sending graph to telegram_bot service")
             await hass.services.async_call("telegram_bot", "send_photo", telegram_data)

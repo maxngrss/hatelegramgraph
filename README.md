@@ -62,6 +62,7 @@ You can use the `hatelegramgraph.send_graph` service in your automations or scri
 | `hours` | Number of hours of history to include. | No | 24 |
 | `title` | Title of the graph. | No | "History for {entity_id}" |
 | `target` | Telegram chat ID to send to. | No | Default configured in telegram_bot |
+| `config_entry_id` | Config Entry ID of the bot to use (if multiple bots). | No | - |
 
 ### Example Automation
 
@@ -74,7 +75,11 @@ automation:
     action:
       - service: hatelegramgraph.send_graph
         data:
-          entity_id: sensor.living_room_temperature
+          entity_id: 
+            - sensor.living_room_temperature
+            - sensor.living_room_humidity
           hours: 24
-          title: "Living Room Temperature (Last 24h)"
+          title: "Living Room Climate"
+          # Optional: Specify which bot to use if you have multiple
+          # config_entry_id: "01KATYCX4DHWD6Y9BW2K4034QR"
 ```
