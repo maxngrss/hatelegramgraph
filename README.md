@@ -21,16 +21,32 @@ A Home Assistant custom component to generate graphs of entity history and send 
 
 ## Configuration
 
-Ensure you have the `telegram_bot` integration configured in your Home Assistant.
+### 1. Telegram Bot
+Ensure you have the `telegram_bot` integration configured via the Home Assistant UI (Settings > Devices & Services).
+*Note: YAML configuration for Telegram Bot is deprecated.*
+
+### 2. Create Directory & Allowlist (Required)
+
+Home Assistant requires you to explicitly allow access to directories for sending files, and **the directory must exist** before you restart.
+
+1.  **Create the folder**:
+    Run this command in your Home Assistant terminal (or create the folder using File Editor/VS Code):
+    ```bash
+    mkdir -p /config/www/hatelegramgraph_temp
+    ```
+
+2.  **Update `configuration.yaml`**:
+    Add the path to the allowlist:
+    ```yaml
+    homeassistant:
+      allowlist_external_dirs:
+        - "/config/www/hatelegramgraph_temp"
+    ```
+
+### 3. Component Configuration
+Add the component to your configuration:
 
 ```yaml
-# Example configuration.yaml
-telegram_bot:
-  - platform: polling
-    api_key: "YOUR_API_KEY"
-    allowed_chat_ids:
-      - 123456789
-
 hatelegramgraph:
 ```
 

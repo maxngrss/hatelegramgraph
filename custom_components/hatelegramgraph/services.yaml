@@ -3,11 +3,12 @@ send_graph:
   description: Generates a graph for an entity and sends it via Telegram.
   fields:
     entity_id:
-      name: Entity
-      description: The entity to graph.
+      name: Entities
+      description: The entity or list of entities to graph.
       required: true
       selector:
         entity:
+          multiple: true
     hours:
       name: Hours
       description: Number of hours of history to show.
